@@ -1337,10 +1337,10 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
     var a=document.createElement('a'); a.href='https://wa.me/' + WA + '?text=' + encodeURIComponent(text); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
   }
   document.addEventListener('submit', function(e){
-    var f = e.target; var action = f.getAttribute('action') || '';
-    if (action.indexOf('/contact') === 0 || action.indexOf('/search') === 0 || action.indexOf('/cart') === 0) {
+    var f = e.target; var action = (f.getAttribute('action') || '').replace(/^\//, '');
+    if (action.indexOf('contact') === 0 || action.indexOf('search') === 0 || action.indexOf('cart') === 0) {
       e.preventDefault(); e.stopPropagation();
-      if (action.indexOf('/search') === 0) return;
+      if (action.indexOf('search') === 0) return;
       var subj = /reserve/i.test(action) ? 'Hi Piavello, I would like to reserve a number from the Founders\' Edition.' :
                  (f.querySelector('textarea') ? 'Hi Piavello, I have a question.' : 'Hi Piavello, I would like to hear about new releases.');
       compose(f, subj);
@@ -1352,6 +1352,29 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
   }, true);
 })();
 </script>
+<style id="pv-mobile-fixes">
+/* Header: logo centred on top, menu centred underneath (desktop) */
+@media screen and (min-width: 750px) {
+  .header__columns { grid-template-columns: 1fr auto 1fr !important; grid-template-areas: ". center right" "left left left" !important; row-gap: 6px; padding-block: 18px 10px; }
+  .header__column--center { justify-self: center; }
+  .header__column--right { justify-self: end; }
+  .header__column--left { justify-self: center; justify-content: center; }
+  .header__column--left .menu-list { justify-content: center; }
+}
+/* Phones: bigger tap targets, no zoom on form fields */
+@media screen and (max-width: 749px) {
+  .header__icon--menu, .header-actions__action { min-width: 44px !important; min-height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+  .header-logo { min-height: 44px; display: inline-flex; align-items: center; }
+  footer a[aria-label], footer a:has(> svg), footer a:has(> .svg-wrapper) { min-width: 44px; min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+  .policy-list-trigger, .pvx__guide, .pvr__help, a[href*="privacy"] { min-height: 44px; display: inline-flex; align-items: center; }
+  .pvx__sw { min-width: 44px; min-height: 44px; }
+  .announcement-bar__link { min-height: 32px; display: inline-flex; align-items: center; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 24px; height: 24px; }
+  label:has(input[type=checkbox]) { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+  h1, h2, h3, .pvx__title, .gp__title { overflow-wrap: anywhere; }
+}
+</style>
 </head>
 
   <body class="page-width-narrow card-hover-effect-none">
@@ -2785,7 +2808,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
   <div class="gp__vp" data-gp-viewport aria-hidden="true"></div>
   <div class="gp__pin" data-gp-pin>
     <div class="gp__field" data-gp-field aria-hidden="true">
-      <div class="gp__bg"><img src="piavello-zoom-hem.jpg?v=1796689982&amp;width=2400" alt="" srcset="piavello-zoom-hem.jpg?v=1796689982&amp;width=352 352w, piavello-zoom-hem.jpg?v=1796689982&amp;width=832 832w, piavello-zoom-hem.jpg?v=1796689982&amp;width=1200 1200w, piavello-zoom-hem.jpg?v=1796689982&amp;width=1920 1920w, piavello-zoom-hem.jpg?v=1796689982&amp;width=2400 2400w" width="2400" height="1610" loading="eager" fetchpriority="high" sizes="100vw" style="object-position: 72% 62%">
+      <div class="gp__bg"><img src="piavello-zoom-hem-1600.webp" alt="" srcset="piavello-zoom-hem-480.webp 352w, piavello-zoom-hem-960.webp 832w, piavello-zoom-hem-1600.webp 1200w, piavello-zoom-hem-1600.webp 1920w, piavello-zoom-hem-1600.webp 2400w" width="2400" height="1610" loading="eager" fetchpriority="high" sizes="100vw" style="object-position: 72% 62%">
 </div>
     </div>
     <svg class="gp__art" data-gp-art aria-hidden="true" focusable="false">
@@ -2829,7 +2852,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 #gp-template--22632707653799__portal .gp__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 34px; border: 1px solid #A97142; color: #EFE8DA; font-family: var(--font-subheading--family); font-weight: 600; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; background: rgba(0,0,0,.3); transition: background .3s ease, color .3s ease; }
 #gp-template--22632707653799__portal .gp__btn:hover { background: #A97142; color: #0E0E0E; }
 #gp-template--22632707653799__portal .gp__btn:focus-visible { outline: 2px solid #A97142; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 749px) {
   #gp-template--22632707653799__portal .gp__pin { position: relative !important; }
   #gp-template--22632707653799__portal .gp__content { margin-top: 0 !important; opacity: 1 !important; background: #0E0E0E !important; }
 }
@@ -2853,7 +2876,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
   var glyph = section.querySelector('[data-gp-glyph]');
   var probe = section.querySelector('[data-gp-viewport]');
   var text = glyph.textContent.trim();
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 749px)');
   var canvas = document.createElement('canvas');
   var context = canvas.getContext('2d', { willReadFrequently: true });
   var family = (getComputedStyle(section).getPropertyValue('--font-subheading--family') || '').trim() || DEFAULT_FONT;
@@ -3267,11 +3290,11 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 <div class="pv-band pv-band--dark pv-band--center pv-grid-band">
   <div class="pv-band__inner pv-grid-wrap"><div class="pv-band__text"><p class="pv-eyebrow">The difference</p><h2 class="pv-heading pv-heading--md">Not all cotton is the same.</h2><div class="pv-grid__intro"><p>Ordinary cotton has short fibres. Their loose ends stick out of the yarn, so the fabric feels rough and pills over time.</p><p>Pima fibres are longer and finer. They spin into a smoother, stronger yarn that stays soft and keeps its shape, wash after wash.</p></div></div><ul class="pv-grid pv-grid--stack" role="list"><li class="pv-grid__item" style="--fs: 0.72;" >
           <a class="pv-grid__link" href="#">
-            <div class="pv-grid__media"><img src="piavello-fibre-ordinary.jpg?v=1796687699&amp;width=1000" alt="Ordinary cotton" srcset="piavello-fibre-ordinary.jpg?v=1796687699&amp;width=352 352w, piavello-fibre-ordinary.jpg?v=1796687699&amp;width=832 832w, piavello-fibre-ordinary.jpg?v=1796687699&amp;width=1000 1000w" width="1000" height="328" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
+            <div class="pv-grid__media"><img src="piavello-fibre-ordinary-1600.webp" alt="Ordinary cotton" srcset="piavello-fibre-ordinary-480.webp 352w, piavello-fibre-ordinary-960.webp 832w, piavello-fibre-ordinary-1600.webp 1000w" width="1000" height="328" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
 </div><span class="pv-grid__ruler" aria-hidden="true"></span><p class="pv-grid__stat">20–30<span>MM</span></p><p class="pv-grid__label">Ordinary cotton</p><p class="pv-grid__sub">Shorter, coarser, tangled</p></a>
         </li><li class="pv-grid__item" style="--fs: 1.0;" >
           <a class="pv-grid__link" href="#">
-            <div class="pv-grid__media"><img src="piavello-fibre-pima.jpg?v=1796687726&amp;width=1000" alt="Pima" srcset="piavello-fibre-pima.jpg?v=1796687726&amp;width=352 352w, piavello-fibre-pima.jpg?v=1796687726&amp;width=832 832w, piavello-fibre-pima.jpg?v=1796687726&amp;width=1000 1000w" width="1000" height="333" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
+            <div class="pv-grid__media"><img src="piavello-fibre-pima-1600.webp" alt="Pima" srcset="piavello-fibre-pima-480.webp 352w, piavello-fibre-pima-960.webp 832w, piavello-fibre-pima-1600.webp 1000w" width="1000" height="333" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
 </div><span class="pv-grid__ruler" aria-hidden="true"></span><p class="pv-grid__stat">35–41<span>MM</span></p><p class="pv-grid__label">Pima</p><p class="pv-grid__sub">Longer, finer, smoother</p></a>
         </li></ul></div>
 </div>
@@ -3466,11 +3489,11 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 <div class="pv-band pv-band--dark pv-band--center pv-grid-band">
   <div class="pv-band__inner pv-grid-wrap"><ul class="pv-grid pv-grid--pair pv-grid--gallery" role="list"><li class="pv-grid__item" style="--fs: 1.0;" >
           <a class="pv-grid__link" href="#">
-            <div class="pv-grid__media"><img src="piavello-cotton-flower.jpg?v=1796687606&amp;width=1000" alt="The flower" srcset="piavello-cotton-flower.jpg?v=1796687606&amp;width=352 352w, piavello-cotton-flower.jpg?v=1796687606&amp;width=832 832w, piavello-cotton-flower.jpg?v=1796687606&amp;width=1000 1000w" width="1000" height="658" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
+            <div class="pv-grid__media"><img src="piavello-cotton-flower-1600.webp" alt="The flower" srcset="piavello-cotton-flower-480.webp 352w, piavello-cotton-flower-960.webp 832w, piavello-cotton-flower-1600.webp 1000w" width="1000" height="658" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
 </div><p class="pv-grid__label">The flower</p></a>
         </li><li class="pv-grid__item" style="--fs: 1.0;" >
           <a class="pv-grid__link" href="#">
-            <div class="pv-grid__media"><img src="piavello-cotton-harvest.jpg?v=1796687634&amp;width=1000" alt="The harvest" srcset="piavello-cotton-harvest.jpg?v=1796687634&amp;width=352 352w, piavello-cotton-harvest.jpg?v=1796687634&amp;width=832 832w, piavello-cotton-harvest.jpg?v=1796687634&amp;width=1000 1000w" width="1000" height="997" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
+            <div class="pv-grid__media"><img src="piavello-cotton-harvest-1600.webp" alt="The harvest" srcset="piavello-cotton-harvest-480.webp 352w, piavello-cotton-harvest-960.webp 832w, piavello-cotton-harvest-1600.webp 1000w" width="1000" height="997" loading="lazy" sizes="(min-width: 990px) 25vw, 50vw">
 </div><p class="pv-grid__label">The harvest</p></a>
         </li></ul></div>
 </div>
@@ -3664,8 +3687,8 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 
 <section class="pvp" style="--pvp-bg: #1F2B24;"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pvp-trim-template--22632707653799__tees" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="a"/><feGaussianBlur in="a" stdDeviation=".4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="in"/></filter></svg>
     <div class="pvp__pair" style="--pvp-trim: url(#pvp-trim-template--22632707653799__tees);">
-      <div class="pvp__tee pv-reveal"><img src="piavello-black-front-hd-label.png?v=1796853131&amp;width=1400" alt="The Piavello T-shirt, front and side" srcset="piavello-black-front-hd-label.png?v=1796853131&amp;width=352 352w, piavello-black-front-hd-label.png?v=1796853131&amp;width=832 832w, piavello-black-front-hd-label.png?v=1796853131&amp;width=1200 1200w, piavello-black-front-hd-label.png?v=1796853131&amp;width=1400 1400w" width="1400" height="1410" loading="lazy" sizes="(max-width: 749px) 50vw, 520px"></div>
-      <div class="pvp__tee pv-reveal" style="--d:.1s"><img src="piavello-black-side-hd-fix.png?v=1796853420&amp;width=1400" alt="" srcset="piavello-black-side-hd-fix.png?v=1796853420&amp;width=352 352w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=832 832w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=1200 1200w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=1400 1400w" width="1400" height="1421" loading="lazy" sizes="(max-width: 749px) 50vw, 520px"></div>
+      <div class="pvp__tee pv-reveal"><img src="piavello-black-front-hd-label-1600.webp" alt="The Piavello T-shirt, front and side" srcset="piavello-black-front-hd-label-480.webp 352w, piavello-black-front-hd-label-960.webp 832w, piavello-black-front-hd-label-1600.webp 1200w, piavello-black-front-hd-label-1600.webp 1400w" width="1400" height="1410" loading="lazy" sizes="(max-width: 749px) 50vw, 520px"></div>
+      <div class="pvp__tee pv-reveal" style="--d:.1s"><img src="piavello-black-side-hd-fix-1600.webp" alt="" srcset="piavello-black-side-hd-fix-480.webp 352w, piavello-black-side-hd-fix-960.webp 832w, piavello-black-side-hd-fix-1600.webp 1200w, piavello-black-side-hd-fix-1600.webp 1400w" width="1400" height="1421" loading="lazy" sizes="(max-width: 749px) 50vw, 520px"></div>
     </div><div class="pvp__copy"><h2 class="pvp__title pv-reveal">The fit</h2><span class="pvp__rule pv-reveal" style="--d:.06s" aria-hidden="true"></span><div class="pvp__text pv-reveal" style="--d:.12s"><p><strong>Close at the shoulder. Easy through the body.</strong></p><p>An interlock knit, smooth on both sides, that holds its shape and never turns sheer. A ribbed crew neck that keeps its line, copper tape inside the collar, and a copper tab at the hem.</p></div></div></section>
 <style>
 .pvp { background: var(--pvp-bg, #1F2B24); padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 48px); }

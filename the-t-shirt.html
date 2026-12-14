@@ -1339,10 +1339,10 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
     var a=document.createElement('a'); a.href='https://wa.me/' + WA + '?text=' + encodeURIComponent(text); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
   }
   document.addEventListener('submit', function(e){
-    var f = e.target; var action = f.getAttribute('action') || '';
-    if (action.indexOf('/contact') === 0 || action.indexOf('/search') === 0 || action.indexOf('/cart') === 0) {
+    var f = e.target; var action = (f.getAttribute('action') || '').replace(/^\//, '');
+    if (action.indexOf('contact') === 0 || action.indexOf('search') === 0 || action.indexOf('cart') === 0) {
       e.preventDefault(); e.stopPropagation();
-      if (action.indexOf('/search') === 0) return;
+      if (action.indexOf('search') === 0) return;
       var subj = /reserve/i.test(action) ? 'Hi Piavello, I would like to reserve a number from the Founders\' Edition.' :
                  (f.querySelector('textarea') ? 'Hi Piavello, I have a question.' : 'Hi Piavello, I would like to hear about new releases.');
       compose(f, subj);
@@ -1354,6 +1354,29 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
   }, true);
 })();
 </script>
+<style id="pv-mobile-fixes">
+/* Header: logo centred on top, menu centred underneath (desktop) */
+@media screen and (min-width: 750px) {
+  .header__columns { grid-template-columns: 1fr auto 1fr !important; grid-template-areas: ". center right" "left left left" !important; row-gap: 6px; padding-block: 18px 10px; }
+  .header__column--center { justify-self: center; }
+  .header__column--right { justify-self: end; }
+  .header__column--left { justify-self: center; justify-content: center; }
+  .header__column--left .menu-list { justify-content: center; }
+}
+/* Phones: bigger tap targets, no zoom on form fields */
+@media screen and (max-width: 749px) {
+  .header__icon--menu, .header-actions__action { min-width: 44px !important; min-height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+  .header-logo { min-height: 44px; display: inline-flex; align-items: center; }
+  footer a[aria-label], footer a:has(> svg), footer a:has(> .svg-wrapper) { min-width: 44px; min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+  .policy-list-trigger, .pvx__guide, .pvr__help, a[href*="privacy"] { min-height: 44px; display: inline-flex; align-items: center; }
+  .pvx__sw { min-width: 44px; min-height: 44px; }
+  .announcement-bar__link { min-height: 32px; display: inline-flex; align-items: center; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 24px; height: 24px; }
+  label:has(input[type=checkbox]) { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+  h1, h2, h3, .pvx__title, .gp__title { overflow-wrap: anywhere; }
+}
+</style>
 </head>
 
   <body class="page-width-narrow card-hover-effect-none">
@@ -2789,18 +2812,18 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 
 <section class="pvx" id="pvx-template--22643955695783__colours" aria-label="The T-shirt">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pvx-template--22643955695783__colours-trim" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="a"/><feGaussianBlur in="a" stdDeviation=".4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="in"/></filter></svg><span class="pvx__bg" data-bg data-on="true" style="--t: #8C7B65;" aria-hidden="true"></span><div class="pvx__body">
-    <div class="pvx__info"><p class="pvx__eyebrow">Pima cotton · Founders' Edition</p><h1 class="pvx__title">The T-shirt</h1><p class="pvx__desc">Close at the shoulder, easy through the body.</p><div class="pvx__thumbs"><span class="pvx__thumbset" data-thumbset="0"><button type="button" class="pvx__thumb" data-open="0" aria-label="View Black, Front"><img src="piavello-black-front-hd-label.png?v=1796853131&amp;width=240" alt="" srcset="piavello-black-front-hd-label.png?v=1796853131&amp;width=240 240w" width="240" height="242" loading="lazy" class="">
-                </button><button type="button" class="pvx__thumb" data-open="1" aria-label="View Black, Side"><img src="piavello-black-side-hd-fix.png?v=1796853420&amp;width=240" alt="" srcset="piavello-black-side-hd-fix.png?v=1796853420&amp;width=240 240w" width="240" height="244" loading="lazy" class="">
-                </button><button type="button" class="pvx__thumb" data-open="2" aria-label="View Black, Neck label"><img src="piavello-black-neck-label.jpg?v=20261214&amp;width=240" alt="" srcset="piavello-black-neck-label.jpg?v=20261214&amp;width=240 240w" width="240" height="167" loading="lazy" class="is-neck">
-                </button><button type="button" class="pvx__thumb" data-open="3" aria-label="View Black, Hem"><img src="piavello-black-hem.jpg?v=20261214&amp;width=240" alt="" srcset="piavello-black-hem.jpg?v=20261214&amp;width=240 240w" width="240" height="169" loading="lazy" class="is-hem">
+    <div class="pvx__info"><p class="pvx__eyebrow">Pima cotton · Founders' Edition</p><h1 class="pvx__title">The T-shirt</h1><p class="pvx__desc">Close at the shoulder, easy through the body.</p><div class="pvx__thumbs"><span class="pvx__thumbset" data-thumbset="0"><button type="button" class="pvx__thumb" data-open="0" aria-label="View Black, Front"><img src="piavello-black-front-hd-label-480.webp" alt="" srcset="piavello-black-front-hd-label-480.webp 240w" width="240" height="242" loading="lazy" class="">
+                </button><button type="button" class="pvx__thumb" data-open="1" aria-label="View Black, Side"><img src="piavello-black-side-hd-fix-480.webp" alt="" srcset="piavello-black-side-hd-fix-480.webp 240w" width="240" height="244" loading="lazy" class="">
+                </button><button type="button" class="pvx__thumb" data-open="2" aria-label="View Black, Neck label"><img src="piavello-black-neck-label-480.webp" alt="" srcset="piavello-black-neck-label-480.webp 240w" width="240" height="167" loading="lazy" class="is-neck">
+                </button><button type="button" class="pvx__thumb" data-open="3" aria-label="View Black, Hem"><img src="piavello-black-hem-480.webp" alt="" srcset="piavello-black-hem-480.webp 240w" width="240" height="169" loading="lazy" class="is-hem">
                 </button></span></div>
     </div>
 
     <div class="pvx__stage" data-stage><span class="pvx__word" data-word style="--t: #8C7B65;" aria-hidden="true">Black</span><span class="pvx__floor" data-floor aria-hidden="true"></span>
       <div class="pvx__float" data-float>
         <div class="pvx__tilt" data-tilt>
-          <div class="pvx__layer pvx__layer--front"><span class="pvx__tee"><img src="piavello-black-front-hd-label.png?v=1796853131&amp;width=2000" alt="Piavello T-shirt in Black" srcset="piavello-black-front-hd-label.png?v=1796853131&amp;width=600 600w, piavello-black-front-hd-label.png?v=1796853131&amp;width=900 900w, piavello-black-front-hd-label.png?v=1796853131&amp;width=1200 1200w, piavello-black-front-hd-label.png?v=1796853131&amp;width=1600 1600w, piavello-black-front-hd-label.png?v=1796853131&amp;width=2000 2000w" width="2000" height="2015" loading="eager" sizes="(max-width: 749px) 100vw, 50vw"></span></div>
-          <div class="pvx__layer pvx__layer--side" aria-hidden="true"><img src="piavello-black-side-hd-fix.png?v=1796853420&amp;width=2000" alt="" srcset="piavello-black-side-hd-fix.png?v=1796853420&amp;width=900 900w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=1200 1200w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=1600 1600w, piavello-black-side-hd-fix.png?v=1796853420&amp;width=2000 2000w" width="2000" height="2030" loading="lazy" class="pvx__side is-on" sizes="50vw">
+          <div class="pvx__layer pvx__layer--front"><span class="pvx__tee"><img src="piavello-black-front-hd-label-1600.webp" alt="Piavello T-shirt in Black" srcset="piavello-black-front-hd-label-960.webp 600w, piavello-black-front-hd-label-960.webp 900w, piavello-black-front-hd-label-1600.webp 1200w, piavello-black-front-hd-label-1600.webp 1600w, piavello-black-front-hd-label-1600.webp 2000w" width="2000" height="2015" loading="eager" sizes="(max-width: 749px) 100vw, 50vw"></span></div>
+          <div class="pvx__layer pvx__layer--side" aria-hidden="true"><img src="piavello-black-side-hd-fix-1600.webp" alt="" srcset="piavello-black-side-hd-fix-960.webp 900w, piavello-black-side-hd-fix-1600.webp 1200w, piavello-black-side-hd-fix-1600.webp 1600w, piavello-black-side-hd-fix-1600.webp 2000w" width="2000" height="2030" loading="lazy" class="pvx__side is-on" sizes="50vw">
 </div>
         </div>
       </div>
@@ -2853,7 +2876,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
             <tr><th scope="row">Sleeve</th><td data-cm="19.5"></td><td data-cm="20.5"></td><td data-cm="21.5"></td></tr>
           </tbody>
         </table>
-        <div class="pvx__gimg"><img src="Diagrama_de_medidas_de_camiseta.png?v=1796761202&amp;width=900" alt="Where each measurement is taken: shoulder, chest, sleeve and length" srcset="Diagrama_de_medidas_de_camiseta.png?v=1796761202&amp;width=352 352w, Diagrama_de_medidas_de_camiseta.png?v=1796761202&amp;width=832 832w, Diagrama_de_medidas_de_camiseta.png?v=1796761202&amp;width=900 900w" width="900" height="720" loading="lazy"></div><div class="pvx__gtext"><p>Measured laid flat. If you are between sizes, choose the larger one.</p></div></div>
+        <div class="pvx__gimg"><img src="Diagrama_de_medidas_de_camiseta-960.webp" alt="Where each measurement is taken: shoulder, chest, sleeve and length" srcset="Diagrama_de_medidas_de_camiseta-480.webp 352w, Diagrama_de_medidas_de_camiseta-960.webp 832w, Diagrama_de_medidas_de_camiseta-960.webp 900w" width="900" height="720" loading="lazy"></div><div class="pvx__gtext"><p>Measured laid flat. If you are between sizes, choose the larger one.</p></div></div>
     </div>
   </div><div class="pvx__viewer" data-viewer role="dialog" aria-modal="true" aria-label="The T-shirt photos" hidden>
     <button type="button" class="pvx__scrim" data-close tabindex="-1" aria-label="Close photos"></button>
@@ -2869,7 +2892,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
     </div>
   </div>
 
-  <script type="application/json" data-views>[{"name": "Black", "views": [{"src": "piavello-black-front-hd-label.png?v=1796853131&width=2000", "thumb": "piavello-black-front-hd-label.png?v=1796853131&width=240", "label": "Front"}, {"src": "piavello-black-side-hd-fix.png?v=1796853420&width=2000", "thumb": "piavello-black-side-hd-fix.png?v=1796853420&width=240", "label": "Side"}, {"src": "piavello-black-neck-label.jpg?v=20261214&width=2000", "thumb": "piavello-black-neck-label.jpg?v=20261214&width=240", "label": "Neck label"}, {"src": "piavello-black-hem.jpg?v=20261214&width=2000", "thumb": "piavello-black-hem.jpg?v=20261214&width=240", "label": "Hem"}]}]</script>
+  <script type="application/json" data-views>[{"name": "Black", "views": [{"src": "piavello-black-front-hd-label-1600.webp", "thumb": "piavello-black-front-hd-label-480.webp", "label": "Front"}, {"src": "piavello-black-side-hd-fix-1600.webp", "thumb": "piavello-black-side-hd-fix-480.webp", "label": "Side"}, {"src": "piavello-black-neck-label-1600.webp", "thumb": "piavello-black-neck-label-480.webp", "label": "Neck label"}, {"src": "piavello-black-hem-1600.webp", "thumb": "piavello-black-hem-480.webp", "label": "Hem"}]}]</script>
 </section>
 
 <style>
@@ -2884,7 +2907,7 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
 #pvx-template--22643955695783__colours .pvx__thumbs { margin-top: clamp(32px, 6vw, 72px); }
 #pvx-template--22643955695783__colours .pvx__thumbset { display: flex; gap: 10px; flex-wrap: wrap; }
 #pvx-template--22643955695783__colours .pvx__thumbset[hidden] { display: none; }
-#pvx-template--22643955695783__colours .pvx__thumb { appearance: none; border: 0; padding: 0; background: #1A1A1A; width: 54px; height: 54px; cursor: pointer; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+#pvx-template--22643955695783__colours .pvx__thumb { appearance: none; border: 0; padding: 0; background: #E4DCCB; width: 54px; height: 54px; cursor: pointer; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
 #pvx-template--22643955695783__colours .pvx__thumb:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #A97142; }
 #pvx-template--22643955695783__colours .pvx__thumb:focus-visible, #pvx-template--22643955695783__colours .pvx__sw:focus-visible, #pvx-template--22643955695783__colours .pvx__cta:focus-visible, #pvx-template--22643955695783__colours .pvx__vbtn:focus-visible { outline: 2px solid #A97142; outline-offset: 3px; }
 #pvx-template--22643955695783__colours .pvx__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }

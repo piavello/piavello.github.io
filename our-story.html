@@ -1339,10 +1339,10 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
     var a=document.createElement('a'); a.href='https://wa.me/' + WA + '?text=' + encodeURIComponent(text); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
   }
   document.addEventListener('submit', function(e){
-    var f = e.target; var action = f.getAttribute('action') || '';
-    if (action.indexOf('/contact') === 0 || action.indexOf('/search') === 0 || action.indexOf('/cart') === 0) {
+    var f = e.target; var action = (f.getAttribute('action') || '').replace(/^\//, '');
+    if (action.indexOf('contact') === 0 || action.indexOf('search') === 0 || action.indexOf('cart') === 0) {
       e.preventDefault(); e.stopPropagation();
-      if (action.indexOf('/search') === 0) return;
+      if (action.indexOf('search') === 0) return;
       var subj = /reserve/i.test(action) ? 'Hi Piavello, I would like to reserve a number from the Founders\' Edition.' :
                  (f.querySelector('textarea') ? 'Hi Piavello, I have a question.' : 'Hi Piavello, I would like to hear about new releases.');
       compose(f, subj);
@@ -1354,6 +1354,29 @@ html.no-js .pv-reveal, html.no-js .pv-band__text, html.no-js .pv-band__media, ht
   }, true);
 })();
 </script>
+<style id="pv-mobile-fixes">
+/* Header: logo centred on top, menu centred underneath (desktop) */
+@media screen and (min-width: 750px) {
+  .header__columns { grid-template-columns: 1fr auto 1fr !important; grid-template-areas: ". center right" "left left left" !important; row-gap: 6px; padding-block: 18px 10px; }
+  .header__column--center { justify-self: center; }
+  .header__column--right { justify-self: end; }
+  .header__column--left { justify-self: center; justify-content: center; }
+  .header__column--left .menu-list { justify-content: center; }
+}
+/* Phones: bigger tap targets, no zoom on form fields */
+@media screen and (max-width: 749px) {
+  .header__icon--menu, .header-actions__action { min-width: 44px !important; min-height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+  .header-logo { min-height: 44px; display: inline-flex; align-items: center; }
+  footer a[aria-label], footer a:has(> svg), footer a:has(> .svg-wrapper) { min-width: 44px; min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+  .policy-list-trigger, .pvx__guide, .pvr__help, a[href*="privacy"] { min-height: 44px; display: inline-flex; align-items: center; }
+  .pvx__sw { min-width: 44px; min-height: 44px; }
+  .announcement-bar__link { min-height: 32px; display: inline-flex; align-items: center; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 24px; height: 24px; }
+  label:has(input[type=checkbox]) { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+  h1, h2, h3, .pvx__title, .gp__title { overflow-wrap: anywhere; }
+}
+</style>
 </head>
 
   <body class="page-width-narrow card-hover-effect-none">
